@@ -14,9 +14,22 @@ $(function () {
         }
     }
 
+    function pokazKoszyk() {
+        $("#pozycje").empty();
+        $.each(koszyk, function (i, p) {
+            $("#pozycje").append(
+                '<div class="pozycja mb-2" data-index="' + i + '">' +
+                p.nazwa + " " +
+                '<button class="btn btn-sm btn-secondary minus">−</button> ' + p.ilosc +
+                ' <button class="btn btn-sm btn-secondary plus">+</button> | ' +
+                (p.cena * p.ilosc).toFixed(2) + ' zł ' +
+                '<button class="btn btn-sm btn-danger usun">Usuń</button></div>'
+            );
+        });
+    }
+
     $(".do-koszyka").on("click", function () {
-    let karta = $(this).closest(".card");
-    dodajDoKoszyka(karta.data("nazwa"), (karta.data("cena")));
-    console.log(koszyk);
-});
+        dodajDoKoszyka($(this).data("nazwa"), $(this).data("cena"));
+        pokazKoszyk();
+    });
 });
