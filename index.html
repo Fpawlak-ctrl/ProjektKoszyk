@@ -5,9 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sklep z Koszykiem</title>
      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous">
-     </script>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+     <script
+        src="https://code.jquery.com/jquery-4.0.0.min.js"
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
+        crossorigin="anonymous">
+    </script>
 </head>
+<style>
+  .card {
+    height: 450px;
+}
+.card-img-top {
+    height: 250px;
+    object-fit: contain;
+}
+</style>
 <body>
 
 <div class="container-fluid">
@@ -17,14 +30,16 @@
                 <h1>Sklep z Koszykiem</h1>
             </div>
             <div class="col-1">
-                <button type="button" class="btn btn-outline-dark btn-primary text-warning align-content-end">Koszyk<span class="badge text-bg-danger">0</span></button>
+                <button type="button" class="btn btn-outline-dark btn-primary text-warning align-content-end" data-bs-toggle="offcanvas" data-bs-target="#panelKoszyka">
+                  Koszyk <span class="badge text-bg-danger" id="licznik">0</span>
+                </button>
             </div>
         </div>
     <div class="row bg-warning p-2"><hr class="border border-secondary opacity-100"></div>
 
         <div class="row bg-light">
             <div class="col-3 ">
-                <div class="card text-center" style="width: 18rem;">
+                <div class="card text-center" style="width: 18rem;" data-nazwa="Sluchawki" data-cena="100">
                   <img src="https://goodaudio.pl/wp-content/uploads/2021/12/pogladowe-km-street3.webp" class="card-img-top" alt="...">
                   <div class="card-body">
                     <h5 class="card-title">Słuchawki nauszne Krüger&Matz Street 3</h5>
@@ -32,17 +47,17 @@
                     <button class="btn btn-primary">Dodaj do koszyka</button>
                   </div>
                 </div>
-                <div class="card text-center" style="width: 18rem;">
+                <div class="card text-center" style="width: 18rem;" data-nazwa="Prezerwatywy" data-cena="11.61">
                   <img src="https://azcdn.doz.pl/image/d/product/806cd07b-scale-350x350.jpg" class="card-img-top" alt="...">
                   <div class="card-body">
-                    <h5 class="card-title">Prezerwatywy Durex Classic Regular Fit (3 szt.)</h5>
+                    <h5 class="card-title">Prezerwatywy Durex</h5>
                     <p class="card-text">11,61 zł</p>
                     <button class="btn btn-primary">Dodaj do koszyka</button>
                   </div>
                 </div>
             </div>
             <div class="col-3 ">
-                <div class="card text-center" style="width: 18rem;">
+                <div class="card text-center" style="width: 18rem;" data-nazwa="Monitor" data-cena="176">
                   <img src="https://projektory123.pl/wp-content/uploads/projektory123.pl-wynajem-monitora-specjalistycznego-24-cale-medyczny-graficzny.jpg" class="card-img-top" alt="...">
                   <div class="card-body">
                     <h5 class="card-title">Monitor EIZO FlexScan S2402W</h5>
@@ -50,7 +65,7 @@
                     <button class="btn btn-primary">Dodaj do koszyka</button>
                   </div>
                 </div>
-                <div class="card text-center" style="width: 18rem;">
+                <div class="card text-center" style="width: 18rem;" data-nazwa="Książka" data-cena="55">
                   <img src="https://antykwariatwaw.pl/userdata/public/gfx/380135/Mein-Kampf-Adolf-Hitler-Translated-by-Ralph-Manheim-1996.jpg" class="card-img-top" alt="...">
                   <div class="card-body">
                     <h5 class="card-title">Książka Main Kampf</h5>
@@ -60,7 +75,7 @@
                 </div>
             </div>
             <div class="col-3 ">
-                <div class="card text-center" style="width: 18rem;">
+                <div class="card text-center" style="width: 18rem;" data-nazwa="Dzik" data-cena="6">
                   <img src="https://a.assecobs.com/_img/amido/0c8ee9eb-d39f-4956-8fcb-eba842869164/dzik-500ml-sour-apple-zero-puszka-24.jpg" class="card-img-top" alt="...">
                   <div class="card-body">
                     <h5 class="card-title">Napój energetyczny Dzik apple sour 500ml</h5>
@@ -68,7 +83,7 @@
                     <button class="btn btn-primary">Dodaj do koszyka</button>
                   </div>
                 </div>
-                <div class="card text-center" style="width: 18rem;">
+                <div class="card text-center" style="width: 18rem;" data-nazwa="Laptop" data-cena="689">
                   <img src="https://www.purepc.pl/image/artykul/2019/06/03_acer_travelmate_x5_test_biznesowego_laptopa_lekkiego_jak_piorko_0_b.jpg" class="card-img-top" alt="...">
                   <div class="card-body">
                     <h5 class="card-title">Laptop Acer TravelMate X5 </h5>
@@ -78,7 +93,7 @@
                 </div>
             </div>
             <div class="col-3 ">
-                <div class="card text-center" style="width: 18rem;">
+                <div class="card text-center" style="width: 18rem;" data-nazwa="Gta VI" data-cena="369.99">
                   <img src="https://f00.esfr.pl/foto/6/192749717753/3ef019781f9f3c35619530cfec732009/rockstar-games-grand-theft-auto-vi-gra-na-ps5,192749717753_5.webp" class="card-img-top" alt="...">
                   <div class="card-body">
                     <h5 class="card-title">GTA VI</h5>
@@ -86,7 +101,7 @@
                     <button class="btn btn-primary">Dodaj do koszyka</button>
                   </div>
                 </div>
-                <div class="card text-center" style="width: 18rem;">
+                <div class="card text-center" style="width: 18rem;" data-nazwa="RTX 5090" data-cena="46999">
                   <img src="https://cdn.x-kom.pl/i/produkt/product-new-big,%7BSEO%7D,2026/7/pr_2026_7_10_11_34_56_576_00.jpg" class="card-img-top" alt="...">
                   <div class="card-body">
                     <h5 class="card-title">Karta Graficzna GeForce RTX 5090</h5>
@@ -104,6 +119,34 @@
         </div>
 </div>
 
-    
+<div class="offcanvas offcanvas-end" tabindex="-1" id="panelKoszyka">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Twój koszyk</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <p id="pusty" class="text-muted fst-italic">Koszyk jest pusty</p>
+        <div id="pozycje"></div>
+
+        <div class="input-group my-3">
+            <input type="text" id="kod" class="form-control" placeholder="Kod rabatowy">
+            <button class="btn btn-secondary" id="rabat-btn">Zastosuj</button>
+        </div>
+        <div id="rabat-msg" class="mb-2"></div>
+
+        <div class="podsumowanie">
+            <p><span>Produkty:</span> <span id="suma">0,00 zł</span></p>
+            <p><span>Rabat:</span> <span id="rabat">0,00 zł</span></p>
+            <p><span>Dostawa:</span> <span id="dostawa">0,00 zł</span></p>
+            <p id="razem"><span>Do zapłaty:</span> <span id="razem-wartosc">0,00 zł</span></p>
+            <p id="brakuje"></p>
+        </div>
+
+        <button id="zamow" class="btn btn-success w-100" disabled>Zamów</button>
+        <div id="potwierdzenie" class="alert alert-success mt-3" style="display:none;"></div>
+    </div>
+</div>
+
+        <script src="script.js"></script>
 </body>
 </html>
